@@ -1,0 +1,42 @@
+version: "1.0"
+
+services:
+
+  postgresql:
+    image: postgres:17
+    container_name: postgresql
+    restart: always
+    environment:
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: tushar
+        POSTGRES_DB: ecommerce_db
+    ports:
+        - "5432:5432"
+    volumes:
+        - postgresql-data:/var/lib/postgresql/data
+
+#    image: postgresql:4
+#    container_name: postgresql
+#    restart: always
+#    environment:
+#      POSTGRESQL_ROOT_PASSWORD: tushar
+#      POSTGRESQL_DATABASE: ecommerce_db
+#      DB_HOST: postgresql
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - postgresql-data:/var/lib/postgresql
+
+
+  app:
+    image: docker-demo:3.0
+    ports:
+      - "8090:8090"
+    environment:
+      SERVER_PORT: 8090
+    volumes:
+      - names-volume:/app
+
+volumes:
+  names-volume:
+  postgresql-data:

@@ -29,9 +29,22 @@ public class ProductService
 
     public ProductDtos createProduct(ProductDtos productDtos)
     {
-         Product product = Mapper.toModel(productDtos);
-         Product products = productRepository.save(product);
-        return Mapper.toDtos(products);
+          Mapper mapper = new Mapper();
+          Product product = mapper.toModel(productDtos);
+//         Product product = modelMapper.map(productDtos, Product.class);
+         boolean check = checkProductNameIsAvailable(productDtos.getProductName());
+         if(check)
+         {
+             Product result = productRepository.save(product);
+             return  mapper.toDtos(product);//modelMapper.map(result, ProductDtos.class);
+         }
+         else
+             throw new RuntimeException("Product Name is not available");
+    }
+
+    private boolean checkProductNameIsAvailable(String pname)
+    {
+        return pname!=null && !pname.isEmpty();
     }
 
     //contains 2 Comment and Order

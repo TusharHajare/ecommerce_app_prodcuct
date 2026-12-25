@@ -5,7 +5,6 @@ import com.ecom.product_service.model.Product;
 
 public class Mapper
 {
-
     public static Product toModel(ProductDtos productDtos)
     {
         Product product = new Product();

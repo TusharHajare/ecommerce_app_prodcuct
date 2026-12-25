@@ -8,6 +8,7 @@ import lombok.*;
 @NoArgsConstructor
 public class ProductDtos
 {
+        private Long id;
         private String productName;
         private double price;
         private int availableStock;

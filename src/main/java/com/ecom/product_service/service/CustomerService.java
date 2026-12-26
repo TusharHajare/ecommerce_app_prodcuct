@@ -41,5 +41,11 @@ public class CustomerService
        {
           return customerRepository.findAll();
        }
+
+    public String deletedCustomer(Long cid)
+    {
+        customerRepository.deleteById(cid);
+        return "Customer deleted sucessfully of id :" + cid;
+    }
 }
 

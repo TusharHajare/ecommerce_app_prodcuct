@@ -34,6 +34,14 @@ public class CustomerController
        return ResponseEntity.ok(customerService.addCustomerToProduct(pid, cid));
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteCustomer(@PathVariable("id") Long cid)
+    {
+         String str = customerService.deletedCustomer(cid);
+      return ResponseEntity.ok(str);
+    }
+
+
 //    {
 //        "productId": 1,
 //            "productName": "Apple Mobile",
